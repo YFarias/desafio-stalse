@@ -10,7 +10,7 @@ CSV_PATH = DATA_DIR / "raw" / "customer_support_tickets.csv"
 PROCESSED_DIR = DATA_DIR / "processed"
 METRICS_PATH = PROCESSED_DIR / "metrics.json"
 
-
+# Função para carregar o DataFrame
 def load_tickets_frame(path: Path = CSV_PATH) -> pd.DataFrame:
     df = pd.read_csv(path)
 
@@ -20,16 +20,16 @@ def load_tickets_frame(path: Path = CSV_PATH) -> pd.DataFrame:
 
     return df
 
-
+# Função auxiliar para converter Series em dicionário de contagens
 def _value_counts_dict(series: pd.Series) -> dict[str, int]:
     return {str(k): int(v) for k, v in series.value_counts().items()}
 
-
+# Função auxiliar para obter os n mais frequentes
 def _top_n(series: pd.Series, n: int = 10) -> list[dict]:
     counts = series.value_counts().head(n)
     return [{"name": str(name), "count": int(count)} for name, count in counts.items()]
 
-
+# Função principal para construir as métricas
 def build_metrics(df: pd.DataFrame) -> dict:
     by_status = _value_counts_dict(df["Ticket Status"])
     by_priority = _value_counts_dict(df["Ticket Priority"])
@@ -63,7 +63,7 @@ def build_metrics(df: pd.DataFrame) -> dict:
         "closed_tickets": int(by_status.get("Closed", 0)),
     }
 
-
+# Função principal para executar o ETL
 def run_etl() -> Path:
     if not CSV_PATH.exists():
         raise FileNotFoundError(f"CSV não encontrado: {CSV_PATH}")
