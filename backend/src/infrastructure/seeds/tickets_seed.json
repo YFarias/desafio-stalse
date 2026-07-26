@@ -1,0 +1,422 @@
+[
+  {
+    "id": 1,
+    "created_at": "2021-03-22T00:00:00",
+    "customer": {
+      "name": "Marisa Obrien",
+      "channel_type": "social_media",
+      "channel": "@marisa",
+      "age": 32,
+      "gender": "other"
+    },
+    "subject": "Product setup",
+    "status": "in_progress",
+    "priority": "high",
+    "ticket_type": "technical_issue",
+    "product_purchased": "GoPro Hero",
+    "description": "I'm having an issue with the {product_purchased}. Please assist. Your billing zip code is: 71701. We appreciate that you have requested a website address. Please double check your email address. I've tried troubleshooting steps mentioned in the user manual, but the issue persists.",
+    "resolution": null,
+    "first_response_time": "2023-06-01T12:15:36",
+    "time_to_resolution": null,
+    "satisfaction_rating": null
+  },
+  {
+    "id": 2,
+    "created_at": "2021-05-22T00:00:00",
+    "customer": {
+      "name": "Jessica Rios",
+      "channel_type": "chat",
+      "channel": "@jessica",
+      "age": 42,
+      "gender": "female"
+    },
+    "subject": "Peripheral compatibility",
+    "status": "in_progress",
+    "priority": "high",
+    "ticket_type": "technical_issue",
+    "product_purchased": "LG Smart TV",
+    "description": "I'm having an issue with the {product_purchased}. Please assist. If you need to change an existing product. The issue I'm facing is intermittent. Sometimes it works fine, but other times it acts up unexpectedly.",
+    "resolution": null,
+    "first_response_time": "2023-06-01T16:45:38",
+    "time_to_resolution": null,
+    "satisfaction_rating": null
+  },
+  {
+    "id": 3,
+    "created_at": "2020-07-14T00:00:00",
+    "customer": {
+      "name": "Christopher Robbins",
+      "channel_type": "social_media",
+      "channel": "@christopher",
+      "age": 48,
+      "gender": "other"
+    },
+    "subject": "Network problem",
+    "status": "closed",
+    "priority": "low",
+    "ticket_type": "technical_issue",
+    "product_purchased": "Dell XPS",
+    "description": "I'm facing a problem with my {product_purchased}. The {product_purchased} is not turning on. It was working fine until yesterday, but now it doesn't respond. I'm using the original charger that came with my {product_purchased}, but it's not charging properly.",
+    "resolution": "Case maybe show recently my computer follow.",
+    "first_response_time": "2023-06-01T11:14:38",
+    "time_to_resolution": "2023-06-01T18:05:38",
+    "satisfaction_rating": 3
+  },
+  {
+    "id": 4,
+    "created_at": "2020-11-13T00:00:00",
+    "customer": {
+      "name": "Christina Dillon",
+      "channel_type": "social_media",
+      "channel": "@christina",
+      "age": 27,
+      "gender": "female"
+    },
+    "subject": "Account access",
+    "status": "closed",
+    "priority": "low",
+    "ticket_type": "billing_inquiry",
+    "product_purchased": "Microsoft Office",
+    "description": "I'm having an issue with the {product_purchased}. Please assist. I've already contacted customer support multiple times, but the issue remains unresolved.",
+    "resolution": "Try capital clearly never color toward story.",
+    "first_response_time": "2023-06-01T07:29:40",
+    "time_to_resolution": "2023-06-01T01:57:40",
+    "satisfaction_rating": 3
+  },
+  {
+    "id": 5,
+    "created_at": "2020-02-04T00:00:00",
+    "customer": {
+      "name": "Alexander Carroll",
+      "channel_type": "email",
+      "channel": "bradleymark@example.com",
+      "age": 67,
+      "gender": "female"
+    },
+    "subject": "Data loss",
+    "status": "closed",
+    "priority": "low",
+    "ticket_type": "billing_inquiry",
+    "product_purchased": "Autodesk AutoCAD",
+    "description": "I'm having an issue with the {product_purchased}. Please assist. I've noticed a sudden decrease in battery life on my {product_purchased}. It used to last much longer.",
+    "resolution": "West decision evidence bit.",
+    "first_response_time": "2023-06-01T00:12:42",
+    "time_to_resolution": "2023-06-01T19:53:42",
+    "satisfaction_rating": 1
+  },
+  {
+    "id": 6,
+    "created_at": "2020-07-28T00:00:00",
+    "customer": {
+      "name": "Rebecca Fleming",
+      "channel_type": "social_media",
+      "channel": "@rebecca",
+      "age": 53,
+      "gender": "male"
+    },
+    "subject": "Payment issue",
+    "status": "open",
+    "priority": "low",
+    "ticket_type": "cancellation_request",
+    "product_purchased": "Microsoft Office",
+    "description": "I'm facing a problem with my {product_purchased}. The {product_purchased} is not turning on. It was working fine until yesterday, but now it doesn't respond. I've checked for any available software updates for my {product_purchased}, but there are none.",
+    "resolution": null,
+    "first_response_time": null,
+    "time_to_resolution": null,
+    "satisfaction_rating": null
+  },
+  {
+    "id": 7,
+    "created_at": "2022-01-10T00:00:00",
+    "customer": {
+      "name": "Fernanda Costa",
+      "channel_type": "email",
+      "channel": "fernanda.costa@example.com",
+      "age": 29,
+      "gender": "female"
+    },
+    "subject": "Erro ao efetuar login",
+    "status": "open",
+    "priority": "medium",
+    "ticket_type": "technical_issue",
+    "product_purchased": "Notebook Dell Inspiron",
+    "description": "Nao consigo acessar minha conta no {product_purchased} desde ontem.",
+    "resolution": null,
+    "first_response_time": null,
+    "time_to_resolution": null,
+    "satisfaction_rating": null
+  },
+  {
+    "id": 8,
+    "created_at": "2022-02-14T00:00:00",
+    "customer": {
+      "name": "Bruno Almeida",
+      "channel_type": "phone",
+      "channel": "+55 85 90000-0000",
+      "age": 35,
+      "gender": "male"
+    },
+    "subject": "Cobranca duplicada",
+    "status": "closed",
+    "priority": "high",
+    "ticket_type": "billing_inquiry",
+    "product_purchased": "Plano Premium",
+    "description": "Fui cobrado duas vezes pelo mesmo {product_purchased} neste mes.",
+    "resolution": "Reembolso processado e cobranca duplicada estornada.",
+    "first_response_time": "2023-06-02T09:10:00",
+    "time_to_resolution": "2023-06-02T15:40:00",
+    "satisfaction_rating": 4
+  },
+  {
+    "id": 9,
+    "created_at": "2022-03-01T00:00:00",
+    "customer": {
+      "name": "Larissa Souza",
+      "channel_type": "chat",
+      "channel": "@larissa",
+      "age": 24,
+      "gender": "female"
+    },
+    "subject": "Produto com defeito",
+    "status": "in_progress",
+    "priority": "high",
+    "ticket_type": "technical_issue",
+    "product_purchased": "Fone Bluetooth JBL",
+    "description": "O {product_purchased} nao liga mais apos a primeira semana de uso.",
+    "resolution": null,
+    "first_response_time": null,
+    "time_to_resolution": null,
+    "satisfaction_rating": null
+  },
+  {
+    "id": 10,
+    "created_at": "2022-03-15T00:00:00",
+    "customer": {
+      "name": "Marcos Vinicius",
+      "channel_type": "email",
+      "channel": "marcos.vinicius@example.com",
+      "age": 41,
+      "gender": "male"
+    },
+    "subject": "Solicitacao de cancelamento",
+    "status": "open",
+    "priority": "medium",
+    "ticket_type": "cancellation_request",
+    "product_purchased": "Assinatura Anual",
+    "description": "Gostaria de cancelar minha {product_purchased} antes da renovacao.",
+    "resolution": null,
+    "first_response_time": null,
+    "time_to_resolution": null,
+    "satisfaction_rating": null
+  },
+  {
+    "id": 11,
+    "created_at": "2022-04-02T00:00:00",
+    "customer": {
+      "name": "Patricia Lima",
+      "channel_type": "social_media",
+      "channel": "@patricia",
+      "age": 38,
+      "gender": "female"
+    },
+    "subject": "Duvida sobre garantia",
+    "status": "closed",
+    "priority": "low",
+    "ticket_type": "product_inquiry",
+    "product_purchased": "Smart TV Samsung",
+    "description": "Qual o prazo de garantia do meu {product_purchased}?",
+    "resolution": "Informado prazo de garantia de 12 meses.",
+    "first_response_time": "2023-06-03T10:00:00",
+    "time_to_resolution": "2023-06-03T10:45:00",
+    "satisfaction_rating": 5
+  },
+  {
+    "id": 12,
+    "created_at": "2022-04-20T00:00:00",
+    "customer": {
+      "name": "Igor Santos",
+      "channel_type": "phone",
+      "channel": "+55 85 90000-0000",
+      "age": 30,
+      "gender": "male"
+    },
+    "subject": "Erro de instalacao",
+    "status": "in_progress",
+    "priority": "medium",
+    "ticket_type": "technical_issue",
+    "product_purchased": "Software CAD Pro",
+    "description": "Recebo uma mensagem de erro ao instalar o {product_purchased}.",
+    "resolution": null,
+    "first_response_time": null,
+    "time_to_resolution": null,
+    "satisfaction_rating": null
+  },
+  {
+    "id": 13,
+    "created_at": "2022-05-05T00:00:00",
+    "customer": {
+      "name": "Camila Ferreira",
+      "channel_type": "email",
+      "channel": "camila.ferreira@example.com",
+      "age": 45,
+      "gender": "female"
+    },
+    "subject": "Pedido de reembolso",
+    "status": "closed",
+    "priority": "high",
+    "ticket_type": "refund_request",
+    "product_purchased": "Cadeira Gamer",
+    "description": "Recebi o {product_purchased} com avaria e quero reembolso.",
+    "resolution": "Reembolso total aprovado e processado.",
+    "first_response_time": "2023-06-04T08:20:00",
+    "time_to_resolution": "2023-06-04T14:00:00",
+    "satisfaction_rating": 2
+  },
+  {
+    "id": 14,
+    "created_at": "2022-05-18T00:00:00",
+    "customer": {
+      "name": "Diego Martins",
+      "channel_type": "chat",
+      "channel": "@diego",
+      "age": 27,
+      "gender": "male"
+    },
+    "subject": "Produto nao chegou",
+    "status": "open",
+    "priority": "high",
+    "ticket_type": "billing_inquiry",
+    "product_purchased": "Monitor LG UltraWide",
+    "description": "Meu {product_purchased} nao chegou na data prevista.",
+    "resolution": null,
+    "first_response_time": null,
+    "time_to_resolution": null,
+    "satisfaction_rating": null
+  },
+  {
+    "id": 15,
+    "created_at": "2022-06-01T00:00:00",
+    "customer": {
+      "name": "Beatriz Nunes",
+      "channel_type": "social_media",
+      "channel": "@beatriz",
+      "age": 33,
+      "gender": "female"
+    },
+    "subject": "Duvida sobre fatura",
+    "status": "in_progress",
+    "priority": "low",
+    "ticket_type": "billing_inquiry",
+    "product_purchased": "Plano Basico",
+    "description": "Nao entendi um item cobrado na fatura do meu {product_purchased}.",
+    "resolution": null,
+    "first_response_time": null,
+    "time_to_resolution": null,
+    "satisfaction_rating": null
+  },
+  {
+    "id": 16,
+    "created_at": "2022-06-10T00:00:00",
+    "customer": {
+      "name": "Rafael Oliveira",
+      "channel_type": "email",
+      "channel": "rafael.oliveira@example.com",
+      "age": 50,
+      "gender": "male"
+    },
+    "subject": "Falha no aplicativo",
+    "status": "closed",
+    "priority": "medium",
+    "ticket_type": "technical_issue",
+    "product_purchased": "App Mobile Banking",
+    "description": "O {product_purchased} fecha sozinho ao tentar fazer login.",
+    "resolution": "Atualizacao do aplicativo corrigiu o problema.",
+    "first_response_time": "2023-06-05T11:00:00",
+    "time_to_resolution": "2023-06-05T13:30:00",
+    "satisfaction_rating": 4
+  },
+  {
+    "id": 17,
+    "created_at": "2022-06-25T00:00:00",
+    "customer": {
+      "name": "Juliana Alves",
+      "channel_type": "phone",
+      "channel": "+55 85 90000-0000",
+      "age": 22,
+      "gender": "female"
+    },
+    "subject": "Troca de produto",
+    "status": "open",
+    "priority": "medium",
+    "ticket_type": "product_inquiry",
+    "product_purchased": "Mouse sem fio Logitech",
+    "description": "Quero trocar meu {product_purchased} por um modelo diferente.",
+    "resolution": null,
+    "first_response_time": null,
+    "time_to_resolution": null,
+    "satisfaction_rating": null
+  },
+  {
+    "id": 18,
+    "created_at": "2022-07-08T00:00:00",
+    "customer": {
+      "name": "Thiago Ribeiro",
+      "channel_type": "chat",
+      "channel": "@thiago",
+      "age": 39,
+      "gender": "male"
+    },
+    "subject": "Problema de conexao",
+    "status": "in_progress",
+    "priority": "high",
+    "ticket_type": "technical_issue",
+    "product_purchased": "Roteador TP-Link",
+    "description": "Meu {product_purchased} cai de conexao varias vezes ao dia.",
+    "resolution": null,
+    "first_response_time": null,
+    "time_to_resolution": null,
+    "satisfaction_rating": null
+  },
+  {
+    "id": 19,
+    "created_at": "2022-07-19T00:00:00",
+    "customer": {
+      "name": "Amanda Castro",
+      "channel_type": "email",
+      "channel": "amanda.castro@example.com",
+      "age": 31,
+      "gender": "female"
+    },
+    "subject": "Duvida sobre uso",
+    "status": "closed",
+    "priority": "low",
+    "ticket_type": "product_inquiry",
+    "product_purchased": "Tablet Samsung Galaxy Tab",
+    "description": "Como faco para configurar o {product_purchased} pela primeira vez?",
+    "resolution": "Orientacao de configuracao inicial enviada por e-mail.",
+    "first_response_time": "2023-06-06T09:15:00",
+    "time_to_resolution": "2023-06-06T09:50:00",
+    "satisfaction_rating": 5
+  },
+  {
+    "id": 20,
+    "created_at": "2022-08-02T00:00:00",
+    "customer": {
+      "name": "Eduardo Pereira",
+      "channel_type": "social_media",
+      "channel": "@eduardo",
+      "age": 44,
+      "gender": "male"
+    },
+    "subject": "Solicitacao urgente de suporte",
+    "status": "open",
+    "priority": "high",
+    "ticket_type": "technical_issue",
+    "product_purchased": "Servidor NAS Synology",
+    "description": "Meu {product_purchased} parou de responder e preciso de suporte urgente.",
+    "resolution": null,
+    "first_response_time": null,
+    "time_to_resolution": null,
+    "satisfaction_rating": null
+  }
+]
