@@ -8,3 +8,6 @@ class TicketChannel(enum.Enum):
     CHAT = "chat"
     PHONE = "phone"
     SOCIAL_MEDIA = "social_media"  # presente no dataset Kaggle
+
+    def __str__(self) -> str:
+        return self.value

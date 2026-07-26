@@ -1,8 +1,10 @@
-﻿from src.infrastructure.repositories.ticket_repository import TicketRepository
+﻿from typing import Protocol
+
 from src.domain.entities.ticket import Ticket
 
-class TicketRepositoryPort(TicketRepository):
-    """Contrato de persistência do Ticket (domínio)."""
+
+class TicketRepositoryPort(Protocol):
+    """Contrato de persistência do Ticket (domínio). Sem dependência da infra."""
 
     def get_all_tickets(
         self,
@@ -10,6 +12,8 @@ class TicketRepositoryPort(TicketRepository):
         status: str | None = None,
         priority: str | None = None,
     ) -> list[Ticket]: ...
+
+    def get_ticket_by_id(self, ticket_id: str) -> Ticket | None: ...
 
     def update_ticket(self, ticket: Ticket) -> Ticket | None: ...
 

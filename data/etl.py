@@ -1,10 +1,3 @@
-"""
-ETL Mini Inbox — lê o CSV do Kaggle e gera métricas.
-
-Uso (na raiz do projeto):
-  python data/etl.py
-"""
-
 from __future__ import annotations
 
 import json
@@ -13,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 
 DATA_DIR = Path(__file__).resolve().parent
-CSV_PATH = DATA_DIR / "kaggle_dataset" / "customer_support_tickets.csv"
+CSV_PATH = DATA_DIR / "raw" / "customer_support_tickets.csv"
 PROCESSED_DIR = DATA_DIR / "processed"
 METRICS_PATH = PROCESSED_DIR / "metrics.json"
 
