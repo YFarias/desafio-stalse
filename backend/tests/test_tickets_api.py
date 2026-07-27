@@ -36,3 +36,45 @@ def test_create_and_patch_ticket(client):
     assert body["status"] == "in_progress"
     assert body["priority"] == "medium"
     assert body["subject"] == "Login falhou"
+
+
+def test_patch_ticket_invalid_id_returns_400(client):
+    response = client.patch(
+        "/tickets/abc",
+        json={"status": "closed"},
+    )
+    assert response.status_code == 400
+
+
+def test_patch_ticket_empty_body_returns_422(client):
+    created = client.post(
+        "/tickets/",
+        json={
+            "subject": "Teste validação",
+            "priority": "low",
+            "customer": {
+                "name": "Bia",
+                "channel_type": "email",
+                "channel": "bia@email.com",
+            },
+        },
+    )
+    ticket_id = created.json()["id"]
+    response = client.patch(f"/tickets/{ticket_id}", json={})
+    assert response.status_code == 422
+
+
+def test_create_ticket_blank_subject_returns_422(client):
+    response = client.post(
+        "/tickets/",
+        json={
+            "subject": "   ",
+            "priority": "low",
+            "customer": {
+                "name": "Bia",
+                "channel_type": "email",
+                "channel": "bia@email.com",
+            },
+        },
+    )
+    assert response.status_code == 422

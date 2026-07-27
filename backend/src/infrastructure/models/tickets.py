@@ -21,7 +21,6 @@ class Ticket(Base):
     status = Column(String, nullable=False)
     priority = Column(String, nullable=False)
 
-    # Metadados do dataset/ETL
     ticket_type = Column(String, nullable=True)
     product_purchased = Column(String, nullable=True)
     description = Column(String, nullable=True)

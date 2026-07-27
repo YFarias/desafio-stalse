@@ -7,7 +7,6 @@ export const apiRoutes = {
   health: "/health",
   tickets: {
     list: "/tickets/",
-    detail: (id: string) => `/tickets/${id}`,
     create: "/tickets/",
     update: (id: string) => `/tickets/${id}`,
   },
@@ -18,5 +17,6 @@ export const appRoutes = {
   home: "/",
   dashboard: "/dashboard",
   tickets: "/tickets",
+  ticketDetail: (id: string) => `/tickets/${id}`,
 } as const;
 

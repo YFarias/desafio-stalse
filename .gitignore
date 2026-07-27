@@ -47,11 +47,13 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# Data (ETL) — pastas versionadas, conteúdo gerado/baixado ignorado
+# Data (ETL) — CSV e métricas versionados para o clone rodar sem baixar o Kaggle
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/customer_support_tickets.csv
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/metrics.json
 
 # n8n
 n8n/.n8n/

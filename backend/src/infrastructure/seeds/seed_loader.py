@@ -29,7 +29,6 @@ def _parse_datetime(value: str | None) -> datetime | None:
 
 
 def load_seed_tickets(db: Session) -> int:
-    #Insere tickets tabela se estiver vazia
     existing = db.query(TicketModel).count()
     if existing > 0:
         return 0

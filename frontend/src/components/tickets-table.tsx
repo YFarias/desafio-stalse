@@ -1,19 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 
-import { TicketsDetails } from "@/components/tickets-details";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chips";
 import { Input } from "@/components/ui/input";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
 import {
   Table,
   TableBody,
@@ -22,13 +15,13 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { appRoutes } from "@/lib/api/routes";
 import type { Ticket } from "@/lib/api/types";
 import {
   formatTicketDate,
   priorityTone,
   statusTone,
 } from "@/lib/ticket-display";
-import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 16;
 
@@ -55,11 +48,10 @@ function matchesSearch(ticket: Ticket, query: string) {
   return haystack.includes(q);
 }
 
-export function TicketsTable({ tickets: initialTickets }: TicketsTableProps) {
+export function TicketsTable({ tickets }: TicketsTableProps) {
+  const router = useRouter();
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
-  const [tickets, setTickets] = useState(initialTickets);
-  const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
 
   const filtered = useMemo(
     () => tickets.filter((ticket) => matchesSearch(ticket, search)),
@@ -81,11 +73,8 @@ export function TicketsTable({ tickets: initialTickets }: TicketsTableProps) {
     return filtered.slice(start, start + PAGE_SIZE);
   }, [filtered, page]);
 
-  function handleTicketUpdated(updated: Ticket) {
-    setTickets((current) =>
-      current.map((ticket) => (ticket.id === updated.id ? updated : ticket)),
-    );
-    setSelectedTicket(updated);
+  function openTicket(ticketId: string) {
+    router.push(appRoutes.ticketDetail(ticketId));
   }
 
   return (
@@ -129,19 +118,16 @@ export function TicketsTable({ tickets: initialTickets }: TicketsTableProps) {
               pageItems.map((ticket) => (
                 <TableRow
                   key={ticket.id}
-                  role="button"
+                  role="link"
                   tabIndex={0}
-                  onClick={() => setSelectedTicket(ticket)}
+                  onClick={() => openTicket(ticket.id)}
                   onKeyDown={(event) => {
                     if (event.key === "Enter" || event.key === " ") {
                       event.preventDefault();
-                      setSelectedTicket(ticket);
+                      openTicket(ticket.id);
                     }
                   }}
-                  className={cn(
-                    "cursor-pointer",
-                    selectedTicket?.id === ticket.id && "bg-muted/60",
-                  )}
+                  className="cursor-pointer"
                 >
                   <TableCell className="px-3 text-xs whitespace-nowrap text-muted-foreground">
                     {formatTicketDate(ticket.created_at)}
@@ -204,30 +190,6 @@ export function TicketsTable({ tickets: initialTickets }: TicketsTableProps) {
           </Button>
         </div>
       </div>
-
-      <Sheet
-        open={selectedTicket != null}
-        onOpenChange={(open) => {
-          if (!open) setSelectedTicket(null);
-        }}
-      >
-        <SheetContent side="right" className="w-[min(24rem,100vw)] sm:max-w-md">
-          <SheetHeader className="border-b border-border">
-            <SheetTitle>Detalhes do ticket</SheetTitle>
-            <SheetDescription>
-              Informações completas do ticket selecionado.
-            </SheetDescription>
-          </SheetHeader>
-          <div className="overflow-y-auto px-4 pb-4">
-            {selectedTicket ? (
-              <TicketsDetails
-                ticket={selectedTicket}
-                onTicketUpdated={handleTicketUpdated}
-              />
-            ) : null}
-          </div>
-        </SheetContent>
-      </Sheet>
     </div>
   );
 }

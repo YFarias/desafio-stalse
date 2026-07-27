@@ -3,6 +3,7 @@ from typing import List
 
 from sqlalchemy.orm import Session
 
+from src.application.exceptions.ticket_exceptions import InvalidTicketIdError
 from src.domain.entities.ticket import Ticket as TicketEntity
 from src.domain.enums.channel import TicketChannel
 from src.domain.enums.gender import Gender
@@ -18,6 +19,13 @@ class TicketRepository:
     def __init__(self, db: Session):
         self.db = db
 
+    @staticmethod
+    def _parse_ticket_id(ticket_id: str) -> uuid.UUID:
+        try:
+            return uuid.UUID(ticket_id)
+        except ValueError as exc:
+            raise InvalidTicketIdError(ticket_id) from exc
+
     def create_ticket(self, ticket: TicketEntity) -> TicketEntity:
         ticket_model = self._to_model(ticket)
         self.db.add(ticket_model)
@@ -26,9 +34,10 @@ class TicketRepository:
         return self._to_entity(ticket_model)
 
     def get_ticket_by_id(self, ticket_id: str) -> TicketEntity | None:
+        ticket_uuid = self._parse_ticket_id(ticket_id)
         ticket_model = (
             self.db.query(TicketModel)
-            .filter(TicketModel.id == uuid.UUID(ticket_id))
+            .filter(TicketModel.id == ticket_uuid)
             .first()
         )
         if ticket_model is None:
@@ -49,9 +58,10 @@ class TicketRepository:
         return [self._to_entity(ticket_model) for ticket_model in query.all()]
 
     def update_ticket(self, ticket: TicketEntity) -> TicketEntity | None:
+        ticket_uuid = self._parse_ticket_id(ticket.id)
         ticket_model = (
             self.db.query(TicketModel)
-            .filter(TicketModel.id == uuid.UUID(ticket.id))
+            .filter(TicketModel.id == ticket_uuid)
             .first()
         )
         if ticket_model is None:

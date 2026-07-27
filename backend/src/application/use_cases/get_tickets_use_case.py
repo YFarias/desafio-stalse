@@ -18,6 +18,3 @@ class GetTicketsUseCase:
             status=status.value if status else None,
             priority=priority.value if priority else None,
         )
-
-    def execute_by_id(self, ticket_id: str) -> Ticket | None:
-        return self.ticket_repository.get_ticket_by_id(ticket_id)

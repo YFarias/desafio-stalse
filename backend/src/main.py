@@ -1,12 +1,16 @@
 ﻿from contextlib import asynccontextmanager
 import importlib.util
+import logging
 from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+logging.basicConfig(level=logging.INFO)
+
 from src.application.controllers.metrics_controller import router as metrics_router
 from src.application.controllers.tickets_controller import router as tickets_router
+from src.application.exceptions.handlers import register_exception_handlers
 from src.infrastructure.db.database import SessionLocal, init_db
 from src.infrastructure.seeds.seed_loader import load_seed_tickets
 
@@ -40,9 +44,9 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(
-    title="Stalse Analytics API",
+    title="Desafio Stalse - Mini Inbox",
     description=(
-        "API do desafio Stalse: gestão de tickets e métricas"
+        "API: gestão de tickets e métricas"
     ),
     version="1.0.0",
     docs_url="/docs",
@@ -65,6 +69,7 @@ app.add_middleware(
 
 app.include_router(tickets_router)
 app.include_router(metrics_router)
+register_exception_handlers(app)
 
 
 @app.get("/health")

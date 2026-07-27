@@ -7,6 +7,9 @@ services:
       - "8000:8000"
     environment:
       TICKETS_DB_PATH: /var/lib/stalse/tickets.db
+      N8N_WEBHOOK_URL: http://host.docker.internal:5678/webhook/trigger-ticker-status
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - sqlite_data:/var/lib/stalse
     healthcheck:

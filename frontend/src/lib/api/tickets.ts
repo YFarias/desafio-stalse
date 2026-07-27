@@ -11,8 +11,9 @@ export function getTickets(filters: TicketListFilters = {}): Promise<Ticket[]> {
   });
 }
 
-export function getTicket(id: string): Promise<Ticket> {
-  return apiClient<Ticket>(apiRoutes.tickets.detail(id));
+export async function getTicketFromList(id: string): Promise<Ticket | null> {
+  const tickets = await getTickets();
+  return tickets.find((ticket) => ticket.id === id) ?? null;
 }
 
 export function updateTicket(
