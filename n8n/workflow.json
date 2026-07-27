@@ -1,0 +1,88 @@
+{
+  "name": "Stalse - Desafio Mini Inbox",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "trigger-ticker-status",
+        "options": {}
+      },
+      "id": "8475b5f0-4476-49b1-b26f-a309fe5313dd",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        48,
+        48
+      ],
+      "webhookId": "trigger-status"
+    },
+    {
+      "parameters": {
+        "jsCode": "const ticket = $input.first().json.body;\n\nlet alerta = \"\";\n\nif (ticket.event === \"ticket_closed\") {\n  alerta = `Ticket #${ticket.ticket_id} foi encerrado. Cliente: ${ticket.customer_name}.`;\n} else if (ticket.event === \"ticket_high_priority\") {\n  alerta = `Ticket #${ticket.ticket_id} foi marcado como alta prioridade. Cliente: ${ticket.customer_name}.`;\n} else {\n  alerta = `Evento não reconhecido para o ticket #${ticket.ticket_id}.`;\n}\n\nreturn [{ json: { alerta, ticket_original: ticket } }];"
+      },
+      "id": "c1629c16-7b17-4abe-bf1a-e8de942e9671",
+      "name": "Code in JavaScript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://httpbin.org/post",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "9f2c2a80-6ec1-4769-8a17-83a7f2a81e5d",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        496,
+        48
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ddc054e5-17de-4034-844e-365758c1c277",
+  "meta": {
+    "instanceId": "2a9e4d05762a23045b55033f2b3934c28a67623bd804057fea9cddd61197d03e"
+  },
+  "id": "BditRqF3HphOBbnQ",
+  "tags": []
+}
