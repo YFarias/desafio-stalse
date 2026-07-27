@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chips";
 import type { Ticket } from "@/lib/api/types";
 import {
+  formatGender,
   formatTicketDate,
   priorityTone,
   statusTone,
@@ -34,11 +35,10 @@ export function TicketsDetails({ ticket, onTicketUpdated }: TicketsDetailsProps)
     <div className="flex flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 flex-col gap-1">
-          <h2 className="font-heading text-base font-medium tracking-tight">
-            {ticket.subject}
-          </h2>
-          <p className="text-xs text-muted-foreground">ID: {ticket.id}</p>
+          <h1 className="text-2xl font-bold">Assunto</h1>
+          <p className="text-sm text-muted-foreground">{ticket.subject}</p>
         </div>
+          
         <Button
           type="button"
           variant="outline"
@@ -87,7 +87,7 @@ export function TicketsDetails({ ticket, onTicketUpdated }: TicketsDetailsProps)
         ) : null}
         {ticket.customer.gender ? (
           <DetailRow label="Gênero">
-            <span className="capitalize">{ticket.customer.gender}</span>
+            {formatGender(ticket.customer.gender)}
           </DetailRow>
         ) : null}
         {ticket.description ? (

@@ -1,6 +1,12 @@
-import type { TicketPriority, TicketStatus } from "@/lib/api/types";
+import type { Gender, TicketPriority, TicketStatus } from "@/lib/api/types";
 
 export type ChipTone = "default" | "success" | "warning" | "danger" | "info";
+
+const GENDER_LABELS: Record<Gender, string> = {
+  male: "Homem",
+  female: "Mulher",
+  other: "Outro",
+};
 
 export function formatTicketDate(value: string) {
   const date = new Date(value);
@@ -12,6 +18,10 @@ export function formatTicketDate(value: string) {
     hour: "2-digit",
     minute: "2-digit",
   }).format(date);
+}
+
+export function formatGender(gender: Gender) {
+  return GENDER_LABELS[gender] ?? gender;
 }
 
 export function statusTone(status: TicketStatus): ChipTone {

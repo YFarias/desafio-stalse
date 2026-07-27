@@ -39,7 +39,18 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="Desafio Stalse", lifespan=lifespan)
+app = FastAPI(
+    title="Stalse Analytics API",
+    description=(
+        "API do desafio Stalse: gestão de tickets e métricas"
+    ),
+    version="1.0.0",
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_url="/openapi.json",
+    lifespan=lifespan,
+)
+
 
 app.add_middleware(
     CORSMiddleware,

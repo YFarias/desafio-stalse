@@ -2,8 +2,8 @@ import path from "path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   turbopack: {
-    // root directory
     root: path.join(__dirname),
   },
 };

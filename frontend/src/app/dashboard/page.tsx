@@ -81,9 +81,6 @@ export default async function DashboardPage() {
         <h1 className="font-heading text-base font-medium tracking-tight sm:text-lg">
           Dashboard
         </h1>
-        {metrics.source ? (
-          <p className="text-xs text-muted-foreground">Fonte: Kaggle</p>
-        ) : null}
       </div>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
