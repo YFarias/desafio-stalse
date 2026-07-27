@@ -5,7 +5,6 @@ from src.domain.entities.ticket import Ticket
 
 
 class UpdateTicketUseCase:
-    """Atualiza apenas status e priority — edição manual do atendente."""
 
     def __init__(self, ticket_repository: TicketRepositoryPort):
         self.ticket_repository = ticket_repository

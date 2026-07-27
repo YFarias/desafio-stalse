@@ -14,7 +14,6 @@ from src.infrastructure.models.tickets import Ticket as TicketModel
 
 
 class TicketRepository:
-    """Implementa o contrato TicketRepositoryPort por estrutura (Protocol)."""
 
     def __init__(self, db: Session):
         self.db = db
@@ -58,7 +57,6 @@ class TicketRepository:
         if ticket_model is None:
             return None
 
-        # Regra de negócio: atendente só altera status e priority.
         ticket_model.status = ticket.status.value
         ticket_model.priority = ticket.priority.value
 

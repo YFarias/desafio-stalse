@@ -10,7 +10,6 @@ from src.domain.shared.customer import Customer
 
 
 class TicketResponse(BaseModel):
-    """DTO de saída da API de tickets."""
 
     id: str
     subject: str

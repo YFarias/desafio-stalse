@@ -16,8 +16,6 @@ class Ticket(BaseModel):
     priority: TicketPriority
     customer: Customer
     created_at: datetime
-    
-    # Campos opcionais vindos do dataset/ETL 
     ticket_type: TicketType | None = None
     product_purchased: str | None = None
     description: str | None = None
@@ -27,9 +25,7 @@ class Ticket(BaseModel):
     satisfaction_rating: int | None = Field(default=None, ge=1, le=5)
 
     def change_status(self, status: TicketStatus) -> "Ticket":
-        """Atendente altera o ciclo de vida do ticket."""
         return self.model_copy(update={"status": status})
 
     def change_priority(self, priority: TicketPriority) -> "Ticket":
-        """Atendente altera a urgência do ticket."""
         return self.model_copy(update={"priority": priority})

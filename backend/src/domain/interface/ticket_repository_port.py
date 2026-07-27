@@ -4,7 +4,6 @@ from src.domain.entities.ticket import Ticket
 
 
 class TicketRepositoryPort(Protocol):
-    """Contrato de persistência do Ticket (domínio). Sem dependência da infra."""
 
     def get_all_tickets(
         self,

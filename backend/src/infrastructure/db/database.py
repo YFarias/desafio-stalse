@@ -29,8 +29,8 @@ def get_db() -> Generator[Session, None, None]:
 
 
 def init_db() -> None:
-    """Cria o arquivo tickets.db e as tabelas registradas em Base.metadata."""
-    import src.infrastructure.models.tickets  # noqa: F401
+    # tickets database models
+    import src.infrastructure.models.tickets  
 
     BASE_DIR.mkdir(parents=True, exist_ok=True)
     with engine.begin() as connection:

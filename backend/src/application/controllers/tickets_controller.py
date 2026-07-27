@@ -51,7 +51,7 @@ def get_ticket(
     if ticket is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="Ticket not found",
+            detail="Ticket não encontrado",
         )
     return TicketResponse.from_entity(ticket)
 

@@ -5,8 +5,6 @@ from src.domain.enums.gender import Gender
 
 
 class Customer(BaseModel):
-    """Cliente que abriu a solicitação"""
-
     name: str
     channel_type: TicketChannel
     channel: str
